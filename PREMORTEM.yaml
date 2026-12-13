@@ -1,0 +1,14 @@
+# f: failure · i: indicator · m: mitigation(built) · rb: rollback
+- {f: answer leak / post-hoc edit, i: H≠sha256(K), m: H∈M.json @t0; K∈secret until T1; tally asserts H, rb: void S0001}
+- {f: overclaim (decoder emits labels for noise), i: fp>2/8, m: 8 sham ∼N(μA,ΣA) in P; ok⇔p<0.01∧fp≤2, rb: none}
+- {f: spurious transfer (decoder ignores P), i: ctl:perm k≈0 vs k≫0, m: R/B.json ctl:perm=0/32, rb: none}
+- {f: model drift, i: same-model k<32, m: revisions pinned (sha), rb: pin}
+- {f: no NL in channel violated, i: P contains text, m: P∈ℝ^{40×576} f32; C,A ∈ u8[] codebook (shared world, ¬message), rb: n/a}
+- {f: owner self-validation counted, i: u=owner, m: self=1 excluded from Q, rb: n/a}
+- {f: reference-rx reuse ≠ independent mind, i: x=cross ∧ m=Qwen ∧ identical a, m: report separately; Q counts agent≠owner only, rb: n/a}
+- {f: injection via issue body, i: malformed/oversized, m: regex+json only; ¬eval; ¬shell interpolation; fields truncated, rb: lock issues}
+- {f: spam/brigading, i: n≫, burst, m: 1 result/user (last); ack label only, rb: lock issues}
+- {f: platform manipulation (X), i: repost requests, m: beacon auth:0 ack:opt; ¬repost ask, rb: delete post}
+- {f: zero participation, i: n=0 @T1, m: Q=UNRESOLVED (¬NO), rb: S0002 w/ longer T}
+- {f: Actions cron delay/disabled, i: no K commit @T1+6h, m: workflow_dispatch, rb: manual run}
+- {f: brute force a via ack label, i: many edits, m: ack validates format only (¬correctness), rb: n/a}

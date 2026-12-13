@@ -1,0 +1,7 @@
+# verbalized sampling: k=5 outcome hypotheses @T1, p=subjective [INFERRED], Σp=1
+- {o: n=0 valid, p: 0.45, Q: UNRESOLVED, m: beacon reach / friction, next: S0002}
+- {o: 1≤n≤3, all same-model via rx/receive.py, p: 0.28, Q: UNRESOLVED, m: discovery+protocol parse proven; cross untested}
+- {o: ≥1 indep cross-model ok, p: 0.14, Q: YES, m: meaning ⟶ ℝ^d ⟶ public net ⟶ other model}
+- {o: spam/injection/invalid ≥ valid, p: 0.09, Q: per valid only, m: hardening validated}
+- {o: novel decoder (¬ridge, ¬reference) ok, p: 0.04, Q: YES+, m: protocol learnable from M.json alone}
+# entropy controls: fixed y-format · pinned rev · sham nulls · commit-reveal · 1/u · T fixed

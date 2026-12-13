@@ -1,0 +1,23 @@
+name: ack
+on: {issues: {types: [opened, edited]}}
+permissions: {issues: write}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - id: p
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          e=json.load(open(os.environ["GITHUB_EVENT_PATH"])); b=e["issue"].get("body") or ""
+          m=re.search(r"\{[^{}]*\"a\"\s*:\s*\[[^\]]*\][^{}]*\}",b); ok=0
+          if m:
+              try:
+                  s=json.loads(m.group(0)); a=s["a"]; ok=int(isinstance(a,list) and len(a)==40 and all(isinstance(v,int) and -1<=v<=255 for v in a))
+              except Exception: ok=0
+          open(os.environ["GITHUB_OUTPUT"],"a").write(f"ok={ok}\n")
+          PY
+      - env: {GH_TOKEN: "${{ github.token }}", N: "${{ github.event.issue.number }}", R: "${{ github.repository }}"}
+        run: |
+          if [ "${{ steps.p.outputs.ok }}" = "1" ]; then L=ack:1; D=ack:0; else L=ack:0; D=ack:1; fi
+          gh issue edit "$N" -R "$R" --add-label "$L" --remove-label "$D" || gh issue edit "$N" -R "$R" --add-label "$L"

@@ -1,0 +1,37 @@
+{
+ "s": 1,
+ "op": "owner",
+ "indep": 0,
+ "r": {
+  "same": {
+   "m": "HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+   "x": "same",
+   "k": 32,
+   "n": 32,
+   "fp": 0,
+   "ns": 8,
+   "fn": 0,
+   "p": 8.636168555094445e-78
+  },
+  "qwen": {
+   "m": "Qwen/Qwen2.5-0.5B@060db6499f32faf8b98477b0a26969ef7d8b9987",
+   "x": "cross",
+   "k": 20,
+   "n": 32,
+   "fp": 2,
+   "ns": 8,
+   "fn": 9,
+   "p": 1.4773638525501018e-40
+  },
+  "qwen.perm": {
+   "m": "Qwen/Qwen2.5-0.5B@060db6499f32faf8b98477b0a26969ef7d8b9987",
+   "x": "ctl:perm",
+   "k": 0,
+   "n": 32,
+   "fp": 4,
+   "ns": 8,
+   "fn": 14,
+   "p": 1.0
+  }
+ }
+}
